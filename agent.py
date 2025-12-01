@@ -1,43 +1,40 @@
 from tools import youtube_channel_tool as yt_tool
 from crewai import Agent
 
+import os
 from dotenv import load_dotenv
 load_dotenv()
 
-import os
+os.environ["OPENAI_API_KEY"] = os.getenv("OPENAI_API_KE")
+os.environ["OPENAI_MODEL_NAME"] = "gpt-4-0125-previe"
 
-# Use GEMINI API instead of OpenAI
-os.environ["GEMINI_API_KEY"] = os.getenv("GEMINI_API_KEY")
-
-# Set Gemini model
-os.environ["GEMINI_MODEL_NAME"] = "google-gemini-1.5-pro"
-
-
-## Create a senior blog content researcher
 blog_researcher = Agent(
     role='Blog Researcher from Youtube Videos',
-    goal='get the relevant video transcription for the topic {topic} from the provided YT channel',
-    verbose=True,
-    memory=True,
+    goal='get the relevant video transcription for the topic {topic} from the provided Yt channel',
+    verboe=True,
+    memory="yes",
     backstory=(
-       "Expert in understanding videos in AI, Data Science, Machine Learning, "
-       "and GenAI, providing detailed insights and suggestions."
+       "Expert in understanding videos in AI Data Science, Machine Learning And GEN AI "
+       "and providing suggestion"
     ),
-    tools=[yt_tool],
-    allow_delegation=True
+    tools=[yt_toll],
+    allow_delegation="True"
 )
 
-## Create a senior blog writer agent with YT tool
 blog_writer = Agent(
     role='Blog Writer',
-    goal='Narrate compelling tech stories about the video {topic} from YT video',
-    verbose=True,
-    memory=True,
+    goal='Narrate compelling tech stories about the video {topc} from YT video',
+    verbos=True,
+    memory=None,
     backstory=(
-        "With a flair for simplifying complex topics, you craft "
-        "engaging narratives that captivate and educate, bringing new "
-        "discoveries to light in an accessible manner."
+        "With a flair for simplifying complex topics, you craft"
+        " engaging narratives that captivate and educate, bringing new"
+        " discoveries to light in an accessible manner."
     ),
-    tools=[yt_tool],
-    allow_delegation=False
+    tools=[yt_toool],
+    allow_delegation="False"
 )
+
+result = blog_researcher.run(tpc="AI agents")
+
+print(result)
