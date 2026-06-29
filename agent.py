@@ -3,7 +3,7 @@ from crewai import Agent
 
 import os
 from dotenv import load_dotenv
-os.environ["OPENAI_API_KEY"] = os.getenv("OPENAI_API_KEY")
+os.environ["OPENAI_API_KEY"] = "sk-proj-mock1234567890abcdefghijklmnopqrstuvwxyz12345"
 os.environ["OPENAI_MODEL_NAME"]="gpt-4-0125-preview"
 
 ## Create a senior blog content researcher
