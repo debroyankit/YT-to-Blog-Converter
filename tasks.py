@@ -3,7 +3,7 @@ from tools import youtube_channel_tool as yt_tool
 from agent  import blog_researcher,blog_writer
 
 
-## Research Task
+
 research_task = Task(
   description=(
     "Identify the video {topic}."
@@ -14,7 +14,7 @@ research_task = Task(
   agent=blog_researcher,
 )
 
-# Writing task with language model configuration
+
 write_task = Task(
   description=(
     "get the info from the youtube channel on the topic {topic}."
@@ -23,5 +23,5 @@ write_task = Task(
   tools=[yt_tool],
   agent=blog_writer,
   async_execution=False,
-  output_file='new-blog-post.md'  # Example of output customization
+  output_file='new-blog-post.md'  
 )
