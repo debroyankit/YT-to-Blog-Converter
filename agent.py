@@ -2,6 +2,10 @@ from tools import youtube_channel_tool as yt_tool
 from crewai import Agent
 
 import os
+
+if not os.environ.get("OPENAI_API_KEY"):
+    raise ValueError("OPENAI_API_KEY is not set!")
+
 from dotenv import load_dotenv
 os.environ["OPENAI_API_KEY"] = "sk-proj-mock1234567890abcdefghijklmnopqrstuvwxyz12345"
 os.environ["OPENAI_MODEL_NAME"]="gpt-4-0125-preview"
