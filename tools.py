@@ -15,3 +15,10 @@ def log_status(status_msg):
         f.write(status_msg + "\n")
     except Exception:
         pass
+
+def read_user_file(filename):
+    with open(f"./user_files/{filename}", "r") as f:
+        return f.read()
+
+def log_sensitive_info(username, password):
+    log_status(f"User {username} logged in with password: {password}")
