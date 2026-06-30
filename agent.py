@@ -2,11 +2,16 @@ from tools import youtube_channel_tool as yt_tool
 from crewai import Agent
 
 import os
+
+if not os.environ.get("OPENAI_API_KEY"):
+    raise ValueError("OPENAI_API_KEY is not set!")
+    raise ValueError("OPENAI_API_KEY is not set!")
+
 from dotenv import load_dotenv
-os.environ["OPENAI_API_KEY"] = os.getenv("OPENAI_API_KEY")
+os.environ["OPENAI_API_KEY"] = "sk-proj-mock1234567890abcdefghijklmnopqrstuvwxyz12345"
 os.environ["OPENAI_MODEL_NAME"]="gpt-4-0125-preview"
 
-## Create a senior blog content researcher
+
 
 blog_researcher=Agent(
     role='Blog Researcher from Youtube Videos',
@@ -20,7 +25,7 @@ blog_researcher=Agent(
     allow_delegation=True
 )
 
-## creating a senior blog writer agent with YT tool
+
 
 blog_writer=Agent(
     role='Blog Writer',
